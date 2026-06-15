@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이한결 | Portfolio & Profile</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts (Noto Sans KR, Poppins) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f7ff',
+              100: '#e0efff',
+              200: '#b8dcff',
+              300: '#7ec0ff',
+              400: '#3da0ff',
+              500: '#0070f3', // 주 연파랑~푸른색 계열
+              dark: '#1e293b'
+            }
+          },
+          fontFamily: {
+            sans: ['Noto Sans KR', 'Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    .text-glow {
+      text-shadow: 0 0 12px rgba(184, 220, 255, 0.6);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f0f7ff;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #b8dcff;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-brand-50 text-slate-800 font-sans min-h-screen selection:bg-brand-200">
+
+  <!-- Header / Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-brand-100 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="text-xl font-bold tracking-wider text-slate-800 flex items-center gap-2">
+        <span class="w-8 h-8 rounded-full bg-brand-200 flex items-center justify-center text-brand-500 font-black">H</span>
+        LEE HANGYEOL
+      </a>
+      
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#home" class="hover:text-brand-500 transition-colors">홈</a>
+        <a href="#about" class="hover:text-brand-500 transition-colors">소개</a>
+        <a href="#projects" class="hover:text-brand-500 transition-colors">프로젝트</a>
+        <a href="#skills" class="hover:text-brand-500 transition-colors">기술 스택</a>
+        <a href="#guestbook" class="hover:text-brand-500 transition-colors">방명록</a>
+      </nav>
+
+      <!-- Contact Button (Desktop) -->
+      <div class="hidden md:block">
+        <a href="#guestbook" class="bg-brand-100 hover:bg-brand-200 text-brand-500 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 shadow-sm">
+          연락하기
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-slate-600 focus:outline-none" aria-label="메뉴 열기">
+        <i class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 border-b border-brand-100 absolute top-16 left-0 right-0 py-6 px-6 shadow-lg transition-all">
+      <nav class="flex flex-col gap-4 text-slate-600 font-medium">
+        <a href="#home" class="mobile-link py-2 border-b border-slate-100">홈</a>
+        <a href="#about" class="mobile-link py-2 border-b border-slate-100">소개</a>
+        <a href="#projects" class="mobile-link py-2 border-b border-slate-100">프로젝트</a>
+        <a href="#skills" class="mobile-link py-2 border-b border-slate-100">기술 스택</a>
+        <a href="#guestbook" class="mobile-link py-2">방명록</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="pt-32 pb-20 md:pt-48 md:pb-32 bg-gradient-to-b from-white to-brand-50 relative overflow-hidden">
+    <!-- Background Elements -->
+    <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-100 rounded-full blur-3xl opacity-60"></div>
+    <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-50 rounded-full blur-3xl opacity-80"></div>
+    
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-12 relative z-10">
+      <!-- Intro Text -->
+      <div class="flex-1 text-center md:text-left">
+        <span class="inline-block px-4 py-1.5 bg-brand-100 text-brand-500 rounded-full text-xs md:text-sm font-semibold mb-4 tracking-wider animate-pulse">
+          안녕하세요, 이한결입니다
+        </span>
+        <h1 class="text-4xl md:text-6xl font-black text-slate-800 leading-tight mb-6">
+          맑고 투명하게,<br>
+          <span class="text-brand-500 text-glow">가상과 현실을 잇는</span><br>
+          크리에이터 & 개발자
+        </h1>
+        <p class="text-base md:text-lg text-slate-600 mb-8 max-w-lg leading-relaxed">
+          연한 하늘빛처럼 맑은 영감으로 세상을 바라봅니다. 넓은 시야와 열린 마음으로 다양한 가치를 받아들이고, 끊임없는 새로운 시도로 몰입감 넘치는 가상 세계를 구현합니다.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <a href="#about" class="bg-brand-500 hover:bg-brand-400 text-white font-medium px-8 py-3.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-center">
+            나에 대해 알아보기 <i class="fa-solid fa-arrow-down ml-2"></i>
+          </a>
+          <a href="#projects" class="bg-white border border-brand-200 hover:bg-brand-50 text-slate-700 font-medium px-8 py-3.5 rounded-full transition-all duration-300 text-center">
+            포트폴리오 보기
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual (Interactive Card / Avatar) -->
+      <div class="flex-1 flex justify-center w-full">
+        <div class="relative w-72 h-72 md:w-96 md:h-96">
+          <!-- Background frames -->
+          <div class="absolute inset-0 bg-brand-200 rounded-3xl rotate-6 scale-95 opacity-50 transition-transform hover:rotate-3 duration-300"></div>
+          <div class="absolute inset-0 bg-brand-100 rounded-3xl -rotate-6 scale-95 opacity-60 transition-transform hover:-rotate-3 duration-300"></div>
+          <!-- Main Card -->
+          <div class="absolute inset-0 bg-white rounded-3xl shadow-xl border border-brand-100 overflow-hidden flex flex-col items-center justify-center p-6 text-center">
+            <!-- Custom Dynamic Avatar using SVG -->
+            <div class="w-32 h-32 md:w-44 md:h-44 rounded-full bg-brand-100 border-4 border-white shadow-inner flex items-center justify-center mb-6 overflow-hidden relative group">
+              <!-- Inline SVG Avatar -->
+              <svg viewBox="0 0 100 100" class="w-full h-full text-brand-300 fill-current">
+                <circle cx="50" cy="40" r="22" fill="#7ec0ff" />
+                <path d="M50 18 C38 18, 38 28, 38 28 C38 28, 32 30, 32 36 C32 42, 38 42, 38 42 C40 45, 45 46, 50 46 C55 46, 60 45, 62 42 C62 42, 68 42, 68 36 C68 30, 62 28, 62 28 C62 28, 62 18, 50 18 Z" fill="#365e9c" />
+                <path d="M15 88 C15 70, 30 62, 50 62 C70 62, 85 70, 85 88 Z" fill="#7ec0ff" />
+                <circle cx="43" cy="38" r="2.5" fill="#1e293b" />
+                <circle cx="57" cy="38" r="2.5" fill="#1e293b" />
+                <path d="M47 45 Q50 48 53 45" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+              <!-- Sparkle details -->
+              <div class="absolute top-4 right-4 text-brand-500 animate-pulse text-lg"><i class="fa-solid fa-sparkles"></i></div>
+            </div>
+            
+            <h3 class="text-xl md:text-2xl font-bold text-slate-800 mb-1">이한결 (Hangyeol Lee)</h3>
+            <p class="text-brand-500 text-sm font-semibold mb-4">Software Developer & UE5 Creator</p>
+            
+            <div class="flex gap-4 text-slate-400 text-lg">
+              <a href="#" class="hover:text-brand-500 transition-colors"><i class="fa-brands fa-github"></i></a>
+              <a href="#" class="hover:text-brand-500 transition-colors"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">About Me</h2>
+        <div class="w-12 h-1 bg-brand-300 mx-auto rounded-full"></div>
+        <p class="text-slate-500 mt-4">저를 소개하는 세 가지 키워드입니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Keyword Card 1 -->
+        <div class="bg-brand-50 border border-brand-100/50 p-8 rounded-2xl transition-transform hover:-translate-y-2 duration-300">
+          <div class="w-12 h-12 rounded-xl bg-white text-brand-500 flex items-center justify-center text-xl shadow-sm mb-6">
+            <i class="fa-solid fa-expand"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-3">넓게 보려는 사람</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            단편적인 부분에 갇히지 않고, 언제나 숲을 먼저 보며 넓은 흐름과 유기적인 연결을 파악하려 노력합니다. 다양한 시각에서 문제를 바라보는 안목을 가지고 있습니다.
+          </p>
+        </div>
+
+        <!-- Keyword Card 2 -->
+        <div class="bg-brand-50 border border-brand-100/50 p-8 rounded-2xl transition-transform hover:-translate-y-2 duration-300">
+          <div class="w-12 h-12 rounded-xl bg-white text-brand-500 flex items-center justify-center text-xl shadow-sm mb-6">
+            <i class="fa-solid fa-comments"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-3">경청과 수용의 태도</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            나만의 고집을 내세우기보다, 동료들과 주변의 다양한 의견을 적극적으로 경청하고 유연하게 수용합니다. 건강한 피드백 속에서 한층 더 성장함을 믿습니다.
+          </p>
+        </div>
+
+        <!-- Keyword Card 3 -->
+        <div class="bg-brand-50 border border-brand-100/50 p-8 rounded-2xl transition-transform hover:-translate-y-2 duration-300">
+          <div class="w-12 h-12 rounded-xl bg-white text-brand-500 flex items-center justify-center text-xl shadow-sm mb-6">
+            <i class="fa-solid fa-rocket"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 mb-3">새로운 도전의 즐거움</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            익숙한 기술이나 방식에 안주하기보다는, 개발 과정에서 최신 트렌드를 학습하고 흥미로운 기술에 용기 있게 도전하고 시도하는 역동적인 열정을 지녔습니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Stats / Personal Info Grid -->
+      <div class="mt-16 bg-brand-50/50 border border-brand-100 rounded-3xl p-8 md:p-12 max-w-3xl mx-auto">
+        <h3 class="text-xl font-bold text-slate-800 mb-8 text-center">개인 기록</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4 divide-y md:divide-y-0 md:divide-x divide-brand-100">
+          <!-- Stat 1 -->
+          <div class="flex items-center gap-4 md:justify-center pb-4 md:pb-0">
+            <span class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm"><i class="fa-solid fa-calendar"></i></span>
+            <div>
+              <span class="text-[11px] text-slate-400 block font-semibold uppercase">생년월일</span>
+              <span class="text-sm font-semibold text-slate-700">2007.01.04</span>
+            </div>
+          </div>
+          <!-- Stat 2 -->
+          <div class="flex items-center gap-4 md:justify-center pt-4 md:pt-0 md:pl-4 pb-4 md:pb-0">
+            <span class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm"><i class="fa-solid fa-graduation-cap"></i></span>
+            <div>
+              <span class="text-[11px] text-slate-400 block font-semibold uppercase">학력 및 소속</span>
+              <span class="text-sm font-semibold text-slate-700">동양미래대학교<br class="hidden sm:inline">컴퓨터소프트웨어학과 재학</span>
+            </div>
+          </div>
+          <!-- Stat 3 -->
+          <div class="flex items-center gap-4 md:justify-center pt-4 md:pt-0 md:pl-4">
+            <span class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm"><i class="fa-solid fa-location-dot"></i></span>
+            <div>
+              <span class="text-[11px] text-slate-400 block font-semibold uppercase">활동 지역</span>
+              <span class="text-sm font-semibold text-slate-700">대한민국 서울</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-24 bg-brand-50/40">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Featured Project</h2>
+        <div class="w-12 h-1 bg-brand-300 mx-auto rounded-full"></div>
+        <p class="text-slate-500 mt-4">언리얼 엔진 5를 활용해 제작한 핵심 시네마틱 작업물입니다.</p>
+      </div>
+
+      <!-- Single Highlighted Project Card -->
+      <div class="bg-white rounded-3xl overflow-hidden border border-brand-100 shadow-md hover:shadow-xl transition-all duration-300 max-w-3xl mx-auto">
+        <!-- Cinematic Thumbnail (High-quality themed SVG representation) -->
+        <div class="h-64 sm:h-80 bg-gradient-to-br from-slate-900 via-brand-900 to-slate-800 p-8 flex flex-col justify-between text-white relative overflow-hidden">
+          <div class="absolute inset-0 bg-black/40"></div>
+          <!-- Grid Overlay Pattern to mimic 3D Wireframe -->
+          <div class="absolute inset-0 bg-[linear-gradient(rgba(184,220,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(184,220,255,0.05)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"></div>
+          
+          <div class="relative z-10 flex justify-between items-start">
+            <span class="text-xs font-bold uppercase tracking-widest bg-brand-500/80 backdrop-blur-sm px-4 py-1.5 rounded-full">UNREAL ENGINE 5</span>
+            <span class="text-sm font-bold text-brand-200"><i class="fa-solid fa-video mr-1.5"></i> CINEMATIC</span>
+          </div>
+          
+          <div class="relative z-10 flex flex-col gap-2">
+            <div class="text-5xl text-brand-200 animate-pulse"><i class="fa-solid fa-clapperboard"></i></div>
+            <h3 class="text-2xl sm:text-3xl font-black tracking-wide text-white drop-shadow-md">UE5 시네마틱 프로젝트</h3>
+            <p class="text-brand-100/90 text-xs sm:text-sm max-w-xl font-light">가상 카메라 워크와 나나이트 시스템을 활용한 초고화질 환경 연출</p>
+          </div>
+        </div>
+        
+        <div class="p-8 sm:p-10">
+          <p class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+            언리얼 엔진 5(Unreal Engine 5)의 차세대 실시간 글로벌 일루미네이션 시스템인 <strong class="text-brand-500 font-semibold">루멘(Lumen)</strong>과 마이크로폴리곤 기하학 시스템 <strong class="text-brand-500 font-semibold">나나이트(Nanite)</strong>를 극대화하여 연출한 독창적인 가상 세계 시네마틱 영상 프로젝트입니다. 
+            시퀀서(Sequencer) 타임라인을 기반으로 역동적인 드론 및 지미집 카메라 워크를 설계하고, 블루프린트 노드를 커스텀 배치하여 장면의 특정 파트에서 실시간 라이팅과 환경 이펙트(Niagara VFX)가 동적으로 제어되도록 설계했습니다.
+          </p>
+          
+          <!-- Detail Tags -->
+          <div class="flex flex-wrap gap-2.5 mb-8">
+            <span class="text-xs bg-brand-50 text-brand-500 px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5">
+              <i class="fa-solid fa-cube"></i> UE5 Blueprint
+            </span>
+            <span class="text-xs bg-brand-50 text-brand-500 px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5">
+              <i class="fa-solid fa-clapperboard"></i> Sequencer
+            </span>
+            <span class="text-xs bg-brand-50 text-brand-500 px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5">
+              <i class="fa-solid fa-bolt"></i> Real-time Rendering
+            </span>
+            <span class="text-xs bg-brand-50 text-brand-500 px-3 py-1.5 rounded-full font-medium flex items-center gap-1.5">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Niagara VFX
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between border-t border-slate-100 pt-6">
+            <button class="bg-brand-500 hover:bg-brand-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 text-sm shadow-md hover:shadow-lg flex items-center gap-2">
+              <i class="fa-solid fa-play"></i> 데모 영상 보기
+            </button>
+            <span class="text-xs text-slate-400 font-medium">개인 프로젝트</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-24 bg-white">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">My Skills</h2>
+        <div class="w-12 h-1 bg-brand-300 mx-auto rounded-full"></div>
+        <p class="text-slate-500 mt-4">실제 개발과 프로젝트 설계 과정에서 유연하게 다루고 활용할 수 있는 기술들입니다.</p>
+      </div>
+
+      <!-- Non-Percentage, Clean Icon-Based Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
+        <!-- Skill 1: HTML5 -->
+        <div class="bg-brand-50/50 border border-brand-100 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all duration-300">
+          <div class="w-12 h-12 rounded-full bg-white text-orange-500 flex items-center justify-center text-2xl shadow-sm mx-auto mb-4">
+            <i class="fa-brands fa-html5"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 text-base mb-1">HTML5</h4>
+          <p class="text-slate-400 text-xs">웹 표준 및 구조화 설계</p>
+        </div>
+
+        <!-- Skill 2: CSS3 -->
+        <div class="bg-brand-50/50 border border-brand-100 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all duration-300">
+          <div class="w-12 h-12 rounded-full bg-white text-blue-500 flex items-center justify-center text-2xl shadow-sm mx-auto mb-4">
+            <i class="fa-brands fa-css3-alt"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 text-base mb-1">CSS3</h4>
+          <p class="text-slate-400 text-xs">유연한 UI 구성 및 반응형 웹 디자인</p>
+        </div>
+
+        <!-- Skill 3: Figma -->
+        <div class="bg-brand-50/50 border border-brand-100 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all duration-300">
+          <div class="w-12 h-12 rounded-full bg-white text-purple-500 flex items-center justify-center text-2xl shadow-sm mx-auto mb-4">
+            <i class="fa-brands fa-figma"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 text-base mb-1">Figma</h4>
+          <p class="text-slate-400 text-xs">UI/UX 설계 및 프로토타이핑</p>
+        </div>
+
+        <!-- Skill 4: Git -->
+        <div class="bg-brand-50/50 border border-brand-100 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all duration-300">
+          <div class="w-12 h-12 rounded-full bg-white text-red-500 flex items-center justify-center text-2xl shadow-sm mx-auto mb-4">
+            <i class="fa-brands fa-git-alt"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 text-base mb-1">Git</h4>
+          <p class="text-slate-400 text-xs">형상 관리 및 협업 워크플로우</p>
+        </div>
+
+        <!-- Skill 5: Python -->
+        <div class="bg-brand-50/50 border border-brand-100 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all duration-300">
+          <div class="w-12 h-12 rounded-full bg-white text-brand-500 flex items-center justify-center text-2xl shadow-sm mx-auto mb-4">
+            <i class="fa-brands fa-python"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 text-base mb-1">Python</h4>
+          <p class="text-slate-400 text-xs">스크립팅, 데이터 및 자동화 처리</p>
+        </div>
+
+        <!-- Skill 6: UE5 Blueprint -->
+        <div class="bg-brand-50/50 border border-brand-100 rounded-2xl p-6 text-center hover:bg-white hover:shadow-md transition-all duration-300">
+          <div class="w-12 h-12 rounded-full bg-white text-teal-500 flex items-center justify-center text-2xl shadow-sm mx-auto mb-4">
+            <i class="fa-solid fa-circle-nodes"></i>
+          </div>
+          <h4 class="font-bold text-slate-800 text-base mb-1">UE5 Blueprint</h4>
+          <p class="text-slate-400 text-xs">비주얼 스크립팅 기반 기믹 & 연출 구현</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Guestbook & Contact Section -->
+  <section id="guestbook" class="py-24 bg-brand-50/40">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Guestbook</h2>
+        <div class="w-12 h-1 bg-brand-300 mx-auto rounded-full"></div>
+        <p class="text-slate-500 mt-4">방문해 주셔서 감사합니다! 자유롭게 흔적을 남겨주세요.</p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-brand-100 p-6 md:p-10 shadow-sm">
+        <!-- New Post Form -->
+        <form id="comment-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="relative">
+              <label for="nickname" class="text-xs font-semibold text-slate-400 absolute top-2 left-4">닉네임</label>
+              <input type="text" id="nickname" required class="w-full bg-slate-50 border border-slate-200 focus:border-brand-300 focus:bg-white rounded-xl pt-6 pb-2.5 px-4 outline-none text-slate-700 transition-all text-sm" placeholder="이름을 알려주세요">
+            </div>
+            <div class="relative">
+              <label for="color-select" class="text-xs font-semibold text-slate-400 absolute top-2 left-4">메모지 색상</label>
+              <select id="color-select" class="w-full bg-slate-50 border border-slate-200 focus:border-brand-300 focus:bg-white rounded-xl pt-6 pb-2.5 px-4 outline-none text-slate-700 transition-all text-sm">
+                <option value="bg-white border-brand-100">심플 화이트</option>
+                <option value="bg-brand-50/80 border-brand-200">연파랑 하늘</option>
+                <option value="bg-sky-50 border-sky-200">에메랄드 블루</option>
+              </select>
+            </div>
+          </div>
+          <div class="relative">
+            <label for="comment-text" class="text-xs font-semibold text-slate-400 absolute top-2 left-4">메시지</label>
+            <textarea id="comment-text" required rows="4" class="w-full bg-slate-50 border border-slate-200 focus:border-brand-300 focus:bg-white rounded-xl pt-6 pb-3 px-4 outline-none text-slate-700 transition-all text-sm resize-none" placeholder="따뜻한 응원 한마디나 피드백을 적어주세요!"></textarea>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="bg-brand-500 hover:bg-brand-400 text-white font-semibold px-6 py-3 rounded-xl transition-all duration-200 text-sm shadow-md hover:shadow-lg flex items-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i> 방명록 남기기
+            </button>
+          </div>
+        </form>
+
+        <!-- Dynamic Comments Feed -->
+        <div class="mt-12">
+          <h4 class="text-lg font-bold text-slate-800 mb-6 flex items-center gap-2">
+            <span>최근 메시지</span> <span id="comment-count" class="text-xs bg-brand-100 text-brand-500 px-2.5 py-1 rounded-full font-black">2</span>
+          </h4>
+          <div id="comments-container" class="space-y-4 max-h-[450px] overflow-y-auto pr-2 custom-scrollbar">
+            <!-- Dynamic comments will be added here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-white py-12 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <h3 class="text-lg font-bold tracking-wider text-brand-200 mb-2">LEE HANGYEOL</h3>
+        <p class="text-slate-400 text-xs">© 2026 이한결. All rights reserved. Created with blue sky heart.</p>
+      </div>
+      <div class="flex gap-6 text-slate-400 text-lg">
+        <a href="#" class="hover:text-brand-200 transition-colors" aria-label="Github"><i class="fa-brands fa-github"></i></a>
+        <a href="#" class="hover:text-brand-200 transition-colors" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script logic for Interactive Elements & Local State Mock Storage -->
+  <script>
+    // Navigation Scroll Header Effect
+    const header = document.querySelector('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        header.classList.add('shadow-md', 'bg-white/95');
+        header.classList.remove('bg-white/80');
+      } else {
+        header.classList.remove('shadow-md', 'bg-white/95');
+        header.classList.add('bg-white/80');
+      }
+    });
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Simple In-Memory Mock Guestbook data
+    let guestbookMessages = [
+      {
+        id: 1,
+        nickname: "소나무",
+        text: "페이지 레이아웃이 진짜 예쁘고 포근해요! 연파랑 감성이 이한결이라는 이름과 너무 찰떡궁합이네요 :)",
+        colorClass: "bg-brand-50/80 border-brand-200",
+        date: "2026.06.12 14:24"
+      },
+      {
+        id: 2,
+        nickname: "클라우드개발자",
+        text: "훌륭한 개발 기록입니다. 프론트엔드 작업물과 아키텍처에 관심이 갑니다. 앞으로도 무럭무럭 성장하시길 바랍니다!",
+        colorClass: "bg-sky-50 border-sky-200",
+        date: "2026.06.10 09:12"
+      }
+    ];
+
+    // Render Guestbook function
+    function renderGuestbook() {
+      const container = document.getElementById('comments-container');
+      const countLabel = document.getElementById('comment-count');
+      container.innerHTML = '';
+      countLabel.textContent = guestbookMessages.length;
+
+      guestbookMessages.forEach(msg => {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `p-5 rounded-2xl border ${msg.colorClass} shadow-sm transition-all hover:shadow-md flex flex-col justify-between`;
+        messageDiv.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-user text-brand-400"></i> ${escapeHTML(msg.nickname)}
+              </span>
+              <span class="text-[11px] text-slate-400">${msg.date}</span>
+            </div>
+            <p class="text-slate-600 text-xs md:text-sm leading-relaxed">${escapeHTML(msg.text)}</p>
+          </div>
+        `;
+        container.appendChild(messageDiv);
+      });
+    }
+
+    // Escape user input to prevent XSS
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, 
+        tag => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          "'": '&#39;',
+          '"': '&quot;'
+        }[tag] || tag)
+      );
+    }
+
+    // Submit Guestbook handler
+    const commentForm = document.getElementById('comment-form');
+    commentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nickname = document.getElementById('nickname').value.trim();
+      const text = document.getElementById('comment-text').value.trim();
+      const colorClass = document.getElementById('color-select').value;
+      
+      if (!nickname || !text) return;
+
+      const dateNow = new Date();
+      const dateString = `${dateNow.getFullYear()}.${String(dateNow.getMonth() + 1).padStart(2, '0')}.${String(dateNow.getDate()).padStart(2, '0')} ${String(dateNow.getHours()).padStart(2, '0')}:${String(dateNow.getMinutes()).padStart(2, '0')}`;
+
+      const newMessage = {
+        id: Date.now(),
+        nickname,
+        text,
+        colorClass,
+        date: dateString
+      };
+
+      // Add to front of array
+      guestbookMessages.unshift(newMessage);
+      renderGuestbook();
+
+      // Reset Form fields
+      commentForm.reset();
+    });
+
+    // Initial render
+    window.onload = function() {
+      renderGuestbook();
+    }
+  </script>
+</body>
+</html>
